@@ -1,0 +1,6 @@
+{
+  "name": "MarketFlow",
+  "description": "Premium multi-tenant e-commerce SaaS marketplace demo by NYM TECH featuring customer shopping, seller operations, super admin controls, and full English/Bengali localization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
