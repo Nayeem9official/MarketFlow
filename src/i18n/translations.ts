@@ -309,6 +309,9 @@ export const translations = {
       exportPlatformCsv: 'Export All Orders CSV',
     },
     footer: {
+      customCtaTitle: 'Want a custom multi-tenant marketplace for your business?',
+      customCtaBody: 'We can tailor and scale this platform to match your exact requirements. — NYM TECH',
+      customCtaButton: 'Request Custom Build',
       description: 'Bangladesh-focused multi-tenant e-commerce SaaS marketplace demonstration built for NYM TECH.',
       demoNote: 'All storefronts, customers, orders, and payments in this preview use simulated client-side data stored locally in your browser.',
       explore: 'Marketplace',
@@ -664,6 +667,9 @@ export const translations = {
       exportPlatformCsv: 'সকল অর্ডার CSV',
     },
     footer: {
+      customCtaTitle: 'আপনার ব্যবসার জন্য কাস্টম মাল্টি-টেন্যান্ট মার্কেটপ্লেস প্রয়োজন?',
+      customCtaBody: 'আপনার সুনির্দিষ্ট চাহিদা অনুযায়ী আমরা এই প্ল্যাটফর্মটি কাস্টমাইজ ও স্কেল করে দিতে পারি। — NYM TECH',
+      customCtaButton: 'কাস্টম প্রজেক্টের জন্য যোগাযোগ',
       description: 'NYM TECH-এর জন্য তৈরি বাংলাদেশকেন্দ্রিক মাল্টি-টেন্যান্ট ই-কমার্স SaaS মার্কেটপ্লেস ডেমো।',
       demoNote: 'এই ডেমোর সকল স্টোর, গ্রাহক, অর্ডার ও পেমেন্ট সম্পূর্ণ সিমুলেটেড এবং আপনার ব্রাউজারে সংরক্ষিত থাকে।',
       explore: 'মার্কেটপ্লেস',

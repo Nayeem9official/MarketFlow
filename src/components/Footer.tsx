@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   Check,
   CheckCircle2,
   Code2,
@@ -90,7 +91,28 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
   return (
     <>
       <footer className="border-t border-white/10 bg-[#070e1c] text-slate-300">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+          {/* Custom Marketplace CTA Banner */}
+          <div className="mb-12 flex flex-col items-start justify-between gap-5 rounded-2xl border border-blue-400/20 bg-gradient-to-r from-[#0b1528] via-[#102244] to-[#0b1528] px-6 py-6 shadow-lg sm:px-8 sm:py-7 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+                {t.footer.customCtaTitle}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                {t.footer.customCtaBody}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={openContactModal}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1d4ed8] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 whitespace-nowrap"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{t.footer.customCtaButton}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
             {/* Brand column */}
             <div className="sm:col-span-2 lg:col-span-4 lg:pr-6">
