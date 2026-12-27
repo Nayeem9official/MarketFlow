@@ -31,7 +31,7 @@ import {
 } from '../types';
 import { DELIVERY_FEES } from '../utils/format';
 
-const STORAGE_KEY = 'marketflow_demo_state_v1';
+const STORAGE_KEY = 'marketflow_demo_state_v3';
 
 interface PersistedState {
   lang: Language;

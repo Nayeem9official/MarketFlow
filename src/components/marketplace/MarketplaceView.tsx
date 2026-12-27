@@ -3,6 +3,7 @@ import {
   Armchair,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -649,7 +650,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
 
       {/* 1.5 Quick Icon-Based Category Strip */}
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
-        <div className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+        <div className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
           <button
             type="button"
             onClick={() => scrollToCatalog('all')}
@@ -683,6 +684,8 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 ? Armchair
                 : cat.slug === 'beauty-care'
                 ? Droplets
+                : cat.slug === 'books-accessories'
+                ? BookOpen
                 : Tag;
             const isActive = categoryFilter === cat.id;
 
@@ -737,7 +740,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
           </button>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {activeStores.map((store) => {
             const count = products.filter((p) => p.storeId === store.id).length;
             return (
