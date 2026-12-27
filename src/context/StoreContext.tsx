@@ -56,7 +56,7 @@ function loadInitialState(): PersistedState {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       if (parsed.stores && parsed.products && parsed.categories) {
         return {
-          lang: parsed.lang === 'bn' ? 'bn' : 'en',
+          lang: 'en',
           stores: parsed.stores,
           categories: parsed.categories,
           products: parsed.products,
