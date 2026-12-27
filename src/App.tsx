@@ -5,6 +5,7 @@ import { CartDrawer } from './components/marketplace/CartDrawer';
 import { CheckoutModal } from './components/marketplace/CheckoutModal';
 import { Header } from './components/marketplace/Header';
 import { MarketplaceView } from './components/marketplace/MarketplaceView';
+import { MobileBottomNav } from './components/marketplace/MobileBottomNav';
 import { ProductDetailModal } from './components/marketplace/ProductDetailModal';
 import { UtilityBar } from './components/marketplace/UtilityBar';
 import { SellerDashboard } from './components/seller/SellerDashboard';
@@ -30,7 +31,7 @@ const MarketFlowShell: React.FC = () => {
       <UtilityBar />
 
       {role === 'customer' && (
-        <>
+        <div className="flex flex-1 flex-col pb-14 md:pb-0">
           <Header
             activeTab={marketplaceTab}
             onSelectTab={handleSelectTab}
@@ -49,7 +50,14 @@ const MarketFlowShell: React.FC = () => {
             />
           </main>
           <Footer onSelectTab={handleSelectTab} />
-        </>
+          <MobileBottomNav
+            activeTab={marketplaceTab}
+            selectedStoreId={selectedStoreId}
+            cartOpen={cartOpen}
+            onSelectTab={handleSelectTab}
+            onOpenCart={() => setCartOpen(true)}
+          />
+        </div>
       )}
 
       {role === 'seller' && (

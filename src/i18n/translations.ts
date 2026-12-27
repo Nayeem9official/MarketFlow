@@ -20,6 +20,21 @@ export const translations = {
       wishlist: 'Wishlist',
       bag: 'Bag',
     },
+    bottomNav: {
+      home: 'Home',
+      stores: 'Stores',
+      bag: 'Bag',
+      orders: 'Orders',
+    },
+    flashDeals: {
+      heading: 'Flash Deals',
+      subheading: 'Limited-time merchant markdowns across active stores',
+      endsIn: 'Ends in',
+    },
+    quickCategories: {
+      heading: 'Browse by Category',
+      all: 'All Items',
+    },
     hero: {
       eyebrow: 'Multi-Tenant Marketplace · Bangladesh',
       exploreCta: 'Browse Catalog',
@@ -346,6 +361,21 @@ export const translations = {
       orders: 'অর্ডারসমূহ',
       wishlist: 'উইশলিস্ট',
       bag: 'ব্যাগ',
+    },
+    bottomNav: {
+      home: 'হোম',
+      stores: 'স্টোর',
+      bag: 'ব্যাগ',
+      orders: 'অর্ডার',
+    },
+    flashDeals: {
+      heading: 'ফ্ল্যাশ ডিলস',
+      subheading: 'সক্রিয় স্টোরসমূহে সীমিত সময়ের বিশেষ ছাড়',
+      endsIn: 'শেষ হতে বাকি',
+    },
+    quickCategories: {
+      heading: 'ক্যাটাগরি অনুযায়ী দেখুন',
+      all: 'সব পণ্য',
     },
     hero: {
       eyebrow: 'মাল্টি-টেন্যান্ট মার্কেটপ্লেস · বাংলাদেশ',

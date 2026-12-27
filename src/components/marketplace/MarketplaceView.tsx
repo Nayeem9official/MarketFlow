@@ -1,18 +1,24 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  Armchair,
   ArrowLeft,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Cpu,
+  Droplets,
   Heart,
+  LayoutGrid,
   Mail,
   MapPin,
   Package,
   Phone,
   RefreshCw,
   Search,
+  Shirt,
   ShoppingBag,
   Store as StoreIcon,
+  Tag,
   Truck,
 } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
@@ -26,6 +32,7 @@ import {
   StarRating,
   StoreStatusLabel,
 } from '../ui/Primitives';
+import { FlashDealsSection } from './FlashDealsSection';
 import { ProductCard } from './ProductCard';
 
 interface MarketplaceViewProps {
@@ -215,7 +222,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
                 description={t.catalog.noResultsDesc}
               />
             ) : (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
                 {storeProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -500,7 +507,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               onAction={() => onSelectTab('home')}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
               {savedProducts.map((product) => {
                 const store = stores.find((s) => s.id === product.storeId);
                 return (
@@ -639,6 +646,77 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
           </div>
         </section>
       )}
+
+      {/* 1.5 Quick Icon-Based Category Strip */}
+      <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8">
+        <div className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+          <button
+            type="button"
+            onClick={() => scrollToCatalog('all')}
+            className={`group flex min-w-[94px] shrink-0 flex-col items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center transition-all sm:min-w-0 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:py-3.5 sm:text-left ${
+              categoryFilter === 'all'
+                ? 'border-[#1d4ed8] bg-[#eff6ff] text-[#0b1528]'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+            }`}
+          >
+            <span
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                categoryFilter === 'all'
+                  ? 'bg-[#1d4ed8] text-white'
+                  : 'bg-slate-100 text-[#0b1528] group-hover:bg-[#0b1528] group-hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="truncate text-[11px] font-semibold sm:text-xs">
+              {t.quickCategories.all}
+            </span>
+          </button>
+
+          {categories.map((cat) => {
+            const Icon =
+              cat.slug === 'fashion'
+                ? Shirt
+                : cat.slug === 'electronics'
+                ? Cpu
+                : cat.slug === 'home-lifestyle'
+                ? Armchair
+                : cat.slug === 'beauty-care'
+                ? Droplets
+                : Tag;
+            const isActive = categoryFilter === cat.id;
+
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => scrollToCatalog(cat.id)}
+                className={`group flex min-w-[94px] shrink-0 flex-col items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center transition-all sm:min-w-0 sm:flex-row sm:justify-start sm:gap-3 sm:px-4 sm:py-3.5 sm:text-left ${
+                  isActive
+                    ? 'border-[#1d4ed8] bg-[#eff6ff] text-[#0b1528]'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                }`}
+              >
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    isActive
+                      ? 'bg-[#1d4ed8] text-white'
+                      : 'bg-slate-100 text-[#0b1528] group-hover:bg-[#0b1528] group-hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="max-w-full truncate text-[11px] font-semibold sm:text-xs">
+                  {cat.name[lang]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 1.6 Horizontal Scrollable Flash Deals Shelf with Live Countdown */}
+      <FlashDealsSection onOpenProduct={onOpenProduct} />
 
       {/* 2. Independent Multi-Tenant Stores Strip */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6">
@@ -831,7 +909,7 @@ export const MarketplaceView: React.FC<MarketplaceViewProps> = ({
               onAction={resetFilters}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
